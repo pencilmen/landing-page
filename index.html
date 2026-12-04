@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="./styles.css" />
 
-    <!-- ESM Dependency Map: Three.js engine, post-processing shaders, GSAP suite, and Lenis -->
+    <!-- ESM Dependency Map: Three.js engine, post-processing shaders, GUI controls, GSAP suite, and Lenis -->
     <script type="importmap">
     {
         "imports": {
@@ -17,6 +17,7 @@
             "three/examples/jsm/postprocessing/ShaderPass.js": "https://esm.sh/three@0.185.1/examples/jsm/postprocessing/ShaderPass.js",
             "three/examples/jsm/shaders/HorizontalBlurShader.js": "https://esm.sh/three@0.185.1/examples/jsm/shaders/HorizontalBlurShader.js",
             "three/examples/jsm/shaders/VerticalBlurShader.js": "https://esm.sh/three@0.185.1/examples/jsm/shaders/VerticalBlurShader.js",
+            "lil-gui": "https://esm.sh/lil-gui",
             "gsap": "https://esm.sh/gsap",
             "gsap/SplitText": "https://esm.sh/gsap/SplitText",
             "gsap/CustomEase": "https://esm.sh/gsap/CustomEase",
@@ -105,7 +106,7 @@
         </div>
     </div>
 
-    <!-- Top navigation bar (Hidden via CSS) -->
+    <!-- Minimal top navigation bar -->
     <nav>
         <p>First Event</p>
         <p>Second Event</p>
@@ -118,7 +119,20 @@
             <!-- Wipe curtain used during the preloader exit transition -->
             <div class="preloader-revealer"></div>
             
-            <!-- Opening 3D Sliced Gooey Hero section -->
+            <!-- Opening Interactive Typographic Spotlight Header -->
+            <section class="spotlight">
+                <h1 class="spotlight-title">
+                    Make Your Mark
+                    <span data-weight="medium">Don't</span>
+                    <span data-weight="thin"> Bother </span>
+                </h1>
+                <div class="spotlight-scroll-prompt">
+                    <span>SCROLL TO EXPLORE</span>
+                    <div class="scroll-prompt-line"></div>
+                </div>
+            </section>
+
+            <!-- 3D Sliced Gooey Hero section -->
             <div class="sliced-gooey-hero">
                 <!-- Three.js WebGL2 canvas rendering the rotating sliced metallic text ribbons -->
                 <canvas id="gooey-hero-canvas"></canvas>
@@ -165,7 +179,7 @@
                 </div>
             </div>
 
-            <!-- Top-right scroll progress bar indicator (Hidden via CSS) -->
+            <!-- Top-right scroll progress bar indicator -->
             <div class="scroll-indicator"></div>
         </section>
     </div>

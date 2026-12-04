@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
 
+@font-face {
+    font-family: "Big Shoulder Display";
+    src: url('./header/BigShoulders.ttf') format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ==========================================================================
    Design Tokens & Global CSS Variables
    ========================================================================== */
@@ -7,6 +15,11 @@
     --base-100: #fff;       /* Pure white highlights and text */
     --base-200: #7a7a7a;    /* Muted secondary grey text & borders */
     --base-300: #000;       /* Void black background */
+    --accent: #00F0FF;      /* Electric cyan proximity accent */
+    --font-display: "Big Shoulder Display", sans-serif;
+    --font-weight-thin: 100;
+    --font-weight-medium: 500;
+    --font-weight-black: 900;
 }
 
 /* Base reset */
@@ -178,7 +191,7 @@ nav p {
 .container {
     position: relative;
     width: 100%;
-    height: 750vh;
+    height: 850vh;
 }
 
 /* Pinned hero viewport */
@@ -210,18 +223,126 @@ nav p {
 }
 
 /* ==========================================================================
-   Sliced Gooey Hero (3D Canvas & Typography Overlay)
+   Spotlight Header (Interactive Variable Font Opening)
    ========================================================================== */
-.sliced-gooey-hero {
+.spotlight {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    background-color: var(--base-300);
+    color: var(--base-100);
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    z-index: 5;
+    pointer-events: auto;
+    will-change: transform, opacity;
+}
+
+.spotlight .spotlight-title {
+    width: 45%;
+    margin: 0 auto;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 11rem);
+    font-weight: var(--font-weight-black);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    font-kerning: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    cursor: default;
+    text-align: center;
+}
+
+.spotlight .spotlight-title.is-split {
+    width: auto;
+    contain: layout style;
+}
+
+.spotlight-line {
+    white-space: nowrap;
+    display: block;
+    text-align: center;
+}
+
+/* Neutralize global preloader h1 .word rule to prevent extra compositing layers */
+.spotlight-title .word {
+    position: static;
+    transform: none !important;
+    will-change: auto;
+    display: inline-block;
+}
+
+.spotlight-title .char {
+    display: inline-block;
+}
+
+/* Crisp electric cyan highlight with zero Gaussian blur rasterization overhead */
+.spotlight-title .char.char-glow {
+    color: var(--accent, #00F0FF);
+}
+
+.spotlight-title [data-weight="thin"] {
+    font-weight: var(--font-weight-thin);
+}
+
+.spotlight-title [data-weight="medium"] {
+    font-weight: var(--font-weight-medium);
+}
+
+/* Subtle glowing prompt at the bottom of the spotlight header */
+.spotlight-scroll-prompt {
+    position: absolute;
+    bottom: 3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0.85;
+    pointer-events: none;
+    user-select: none;
+}
+
+.spotlight-scroll-prompt span {
+    font-family: 'Onest', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25rem;
+    text-transform: uppercase;
+    color: var(--base-100);
+    opacity: 0.6;
+}
+
+.spotlight-scroll-prompt .scroll-prompt-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(180deg, var(--accent, #00F0FF) 0%, transparent 100%);
+    animation: promptPulse 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Sliced Gooey Hero (3D Canvas & Typography Overlay)
+   - Hidden completely from preview per specification; all underlying WebGL,
+     shader, input canvas, and control panel code preserved in the codebase.
+   ========================================================================== */
+.sliced-gooey-hero {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     align-items: center;
     justify-content: center;
     z-index: 3;
-    pointer-events: auto;
     will-change: transform, opacity;
 }
 
@@ -236,7 +357,45 @@ nav p {
     touch-action: pan-y;
 }
 
+/*
+ * Live contentEditable text overlay (Dev Branch):
+ * Positioned directly over the 3D canvas with transparent text color,
+ * allowing the user to click into the text and type while the WebGL
+ * ribbons render beneath the glowing cyan caret.
+ */
+.hero-text-input {
+    width: fit-content;
+    min-width: 1em;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    line-height: normal;
+    text-align: center;
+    white-space: pre-wrap;
+    caret-color: #00F0FF;
+    color: rgba(255, 0, 0, 0);
+    z-index: 10;
+    outline: none;
+    border: none;
+    cursor: text;
+}
 
+/* Subtle hint badge for dev branch */
+.hero-edit-hint {
+    position: absolute;
+    top: clamp(4.5rem, 8.5vh, 6rem);
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(0, 240, 255, 0.6);
+    font-family: 'Onest', monospace;
+    font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.4s ease;
+}
 
 /* Scroll exploration cue at the bottom center */
 .hero-scroll-prompt {
@@ -289,6 +448,7 @@ nav p {
     opacity: 0;
     pointer-events: none;
     will-change: opacity;
+    z-index: 4;
 }
 
 .copy-block {
