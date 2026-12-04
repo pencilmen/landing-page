@@ -1,5 +1,8 @@
 node_modules/
+.next/
+out/
+.netlify/
 .DS_Store
 Thumbs.db
 *.log
-
+next-env.d.ts
