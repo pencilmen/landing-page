@@ -119,7 +119,7 @@ export default function HomePage() {
       <FastPreloader onComplete={() => setPreloaderDone(true)} />
       <AmbientBackdrop />
 
-      {/* Frame 12 Top HUD */}
+      {/* Figma 116-623 Aligned Top HUD: Menu Card (left zone) + 3-col Status Bar (right zone) */}
       <header className="hud-top">
         <MenuCardSystem
           activeRoute={menuExpanded ? "about" : sliderOpen ? "work" : "home"}
@@ -128,39 +128,44 @@ export default function HomePage() {
           onNavAction={handleNavAction}
         />
 
-        {/* Top-Center Music Widget backed by static JSON tracklist */}
-        <div className="music-widget-wrap">
-          <button
-            type="button"
-            className="music-widget"
-            onClick={() =>
-              setTrackIndex((i) => (i + 1) % NOW_LISTENING_TRACKS.length)
-            }
-            aria-label={`Now listening: ${currentTrack.title} by ${currentTrack.artist}. Click to cycle track.`}
-            title="Click to cycle track"
-          >
-            <span className="music-eq" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="music-label">Listening</span>
-            <span className="music-track">
-              {currentTrack.title} — {currentTrack.artist}
-            </span>
-          </button>
-        </div>
+        <div className="hud-top-right">
+          {/* Column 1 of Right Zone: Music Widget (aligned directly above Project Title) */}
+          <div className="music-widget-wrap">
+            <button
+              type="button"
+              className="music-widget"
+              onClick={() =>
+                setTrackIndex((i) => (i + 1) % NOW_LISTENING_TRACKS.length)
+              }
+              aria-label={`Now listening: ${currentTrack.title} by ${currentTrack.artist}. Click to cycle track.`}
+              title="Click to cycle track"
+            >
+              <span className="music-eq" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="music-label">Listening</span>
+              <span className="music-track">
+                {currentTrack.title} — {currentTrack.artist}
+              </span>
+            </button>
+          </div>
 
-        <div className="hud-clock" aria-label="Local studio time">
-          {SITE_META.location} · {clockLabel}
+          {/* Column 2 of Right Zone: Location (aligned directly above Category) */}
+          <div className="hud-location">{SITE_META.location}</div>
+
+          {/* Column 3 of Right Zone: Live Clock (aligned directly above Year) */}
+          <div className="hud-clock" aria-label="Local studio time">
+            {clockLabel}
+          </div>
         </div>
       </header>
 
-      {/* Frame 12 Center: Home Projects List */}
+      {/* Figma 116-623 Middle Band: Left Selected Work Tag + Right 3-Col Project List */}
       <section id="work" className="home-projects-band" aria-label="Selected projects">
-        <div className="projects-band-header">
-          <span>Selected Work ({HOME_PROJECTS.length})</span>
-          <span>Click any project or hold trigger below</span>
+        <div className="projects-band-left">
+          <span className="selected-work-tag">Selected Work</span>
         </div>
 
         <div className="projects-table" role="list">
@@ -177,7 +182,6 @@ export default function HomePage() {
                 setSliderOpen(true);
               }}
             >
-              <span className="project-row-idx">{proj.index}</span>
               <span className="project-row-title">{proj.title}</span>
               <span className="project-row-cat">{proj.category}</span>
               <span className="project-row-year">{proj.year}</span>
@@ -186,41 +190,62 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Frame 12 Bottom Bar + Click-and-Hold /labs-style Slider Trigger */}
+      {/* Figma 116-623 Bottom Bar + Circular Click & Hold Trigger */}
       <footer className="hud-bottom">
         <div className="hud-bottom-hint">
           {preloaderDone
-            ? "HOLD TRIGGER FOR /LABS SLIDER · CLICK A PROJECT TO LOCK OPEN"
+            ? "HOLD FOR /LABS SLIDER · CLICK A PROJECT TO INSPECT"
             : "INITIALIZING INTERFACE"}
         </div>
 
-        <button
-          type="button"
-          className="hold-trigger-btn"
-          onPointerDown={startHold}
-          onPointerUp={endHold}
-          onPointerLeave={endHold}
-          onPointerCancel={endHold}
-          onKeyDown={(e) => {
-            if (e.key === " " || e.key === "Enter") {
-              e.preventDefault();
-              setSliderOpen((open) => !open);
-            }
-          }}
-          aria-label="Click and hold to view Home projects slider"
-        >
-          <span
-            className="hold-progress-fill"
-            style={{ transform: `scaleX(${holdProgress})` }}
-            aria-hidden="true"
-          />
-          <span>Click &amp; Hold</span>
-          <span className="hold-dots" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
+        <div className="hold-trigger-group">
+          <span className="hold-trigger-label">Click and Hold</span>
+          <button
+            type="button"
+            className="hold-trigger-circle"
+            onPointerDown={startHold}
+            onPointerUp={endHold}
+            onPointerLeave={endHold}
+            onPointerCancel={endHold}
+            onKeyDown={(e) => {
+              if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                setSliderOpen((open) => !open);
+              }
+            }}
+            aria-label="Click and hold to view Home projects slider"
+          >
+            <svg
+              className="hold-progress-ring"
+              viewBox="0 0 36 36"
+              aria-hidden="true"
+            >
+              <circle
+                className="hold-ring-track"
+                cx="18"
+                cy="18"
+                r="16.5"
+                fill="none"
+              />
+              <circle
+                className="hold-ring-fill"
+                cx="18"
+                cy="18"
+                r="16.5"
+                fill="none"
+                style={{
+                  strokeDasharray: "103.67",
+                  strokeDashoffset: `${103.67 * (1 - holdProgress)}`,
+                }}
+              />
+            </svg>
+            <span className="hold-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
       </footer>
 
       {/* /labs-style 3D Tilted Slider for Home Projects */}

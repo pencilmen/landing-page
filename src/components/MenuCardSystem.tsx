@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ABOUT_ME,
+  HOME_PROJECTS,
   LABS_EXPERIMENTS,
   MAIN_NAV,
   SITE_META,
@@ -54,13 +55,38 @@ export default function MenuCardSystem({
 
   return (
     <>
-      {/* Frame 12 Top-Left Menu Card (stays consistent across screens) */}
+      {/* Top-Left Menu Card matching Figma 116-623 proportions & 3-col hierarchy */}
       <aside className="menu-card" aria-label="Primary menu card">
         <div className="menu-card-head">
           <Link href="/" className="menu-card-brand">
             <strong>{SITE_META.brand}</strong>
             <span>{SITE_META.role}</span>
           </Link>
+
+          <nav className="menu-card-nav" aria-label="Main navigation">
+            {MAIN_NAV.map((item) => {
+              const isExternal = item.href.startsWith("mailto:");
+              const isActive = activeRoute === item.id;
+              return isExternal || item.id === "work" || item.id === "about" || item.id === "contact" ? (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`menu-card-nav-link${isActive ? " is-active" : ""}`}
+                  onClick={() => onNavAction(item)}
+                >
+                  {item.label}
+                </button>
+              ) : (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`menu-card-nav-link${isActive ? " is-active" : ""}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           <button
             ref={toggleBtnRef}
@@ -70,42 +96,24 @@ export default function MenuCardSystem({
             aria-controls="expanded-menu-dialog"
             onClick={() => onToggleExpanded(!isExpanded)}
           >
-            <span>Menu</span>
-            <span>{isExpanded ? "[−]" : "[+]"}</span>
+            {isExpanded ? "Close" : "Expand"}
           </button>
         </div>
 
-        <nav className="menu-card-nav" aria-label="Main navigation">
-          {MAIN_NAV.map((item) => {
-            const isExternal = item.href.startsWith("mailto:");
-            const isActive = activeRoute === item.id;
-            return isExternal || item.id === "work" || item.id === "about" || item.id === "contact" ? (
-              <button
-                key={item.id}
-                type="button"
-                className={`menu-card-nav-link${isActive ? " is-active" : ""}`}
-                onClick={() => onNavAction(item)}
-              >
-                {item.label}
-              </button>
-            ) : (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`menu-card-nav-link${isActive ? " is-active" : ""}`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
         <div className="menu-card-foot">
-          <span>
-            <i className="status-dot" aria-hidden="true" />
-            {SITE_META.status}
-          </span>
-          <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
+          <div className="menu-card-availability">
+            <span className="menu-count-badge" aria-hidden="true">
+              {HOME_PROJECTS.length}
+            </span>
+            <span className="menu-foot-label">{SITE_META.status}</span>
+          </div>
+
+          <div className="menu-card-commissions">
+            <span className="menu-foot-muted">Commissions</span>
+            <a href={`mailto:${SITE_META.email}`} className="menu-foot-email">
+              {SITE_META.email}
+            </a>
+          </div>
         </div>
       </aside>
 

@@ -25,10 +25,15 @@ export default function ArchivePage() {
         </div>
 
         <div className="projects-table" role="list">
-          {ARCHIVE_ITEMS.map((entry) => (
-            <div key={entry.id} role="listitem" className="project-row">
-              <span className="project-row-idx">{entry.index}</span>
-              <span className="project-row-title">{entry.title}</span>
+          {ARCHIVE_ITEMS.map((entry, idx) => (
+            <div
+              key={entry.id}
+              role="listitem"
+              className={`project-row${idx === 0 ? " is-highlighted" : ""}`}
+            >
+              <span className="project-row-title">
+                {entry.index} — {entry.title}
+              </span>
               <span className="project-row-cat">{entry.type}</span>
               <span className="project-row-year">{entry.year}</span>
             </div>
