@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fragment_Mono } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const fragmentMono = Fragment_Mono({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-fragment-mono",
   display: "swap",
 });
 
@@ -26,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={fragmentMono.variable}>
       <body>{children}</body>
     </html>
   );

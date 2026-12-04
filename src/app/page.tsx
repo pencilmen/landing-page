@@ -20,6 +20,7 @@ export default function HomePage() {
   const [trackIndex, setTrackIndex] = useState(0);
   const [clockLabel, setClockLabel] = useState("--:--:-- IST");
   const [highlightedProjectIdx, setHighlightedProjectIdx] = useState(0);
+  const [hoveredProjectIdx, setHoveredProjectIdx] = useState<number | null>(null);
   const [sliderOpen, setSliderOpen] = useState(false);
   const [holdProgress, setHoldProgress] = useState(0);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -119,6 +120,23 @@ export default function HomePage() {
       <FastPreloader onComplete={() => setPreloaderDone(true)} />
       <AmbientBackdrop />
 
+      {/* Option A: Full-bleed crossfading cover image background on project hover */}
+      <div
+        className={`project-bg-stage${hoveredProjectIdx !== null ? " is-active" : ""}`}
+        aria-hidden="true"
+      >
+        {HOME_PROJECTS.map((proj, idx) => (
+          <img
+            key={`bg-${proj.id}`}
+            src={proj.image}
+            alt=""
+            className={`project-bg-layer${hoveredProjectIdx === idx ? " is-visible" : ""}`}
+            loading="eager"
+          />
+        ))}
+        <div className="project-bg-scrim" />
+      </div>
+
       {/* Figma 116-623 Aligned Top HUD: Menu Card (left zone) + 3-col Status Bar (right zone) */}
       <header className="hud-top">
         <MenuCardSystem
@@ -168,15 +186,30 @@ export default function HomePage() {
           <span className="selected-work-tag">Selected Work</span>
         </div>
 
-        <div className="projects-table" role="list">
+        <div
+          className="projects-table"
+          role="list"
+          onMouseLeave={() => setHoveredProjectIdx(null)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setHoveredProjectIdx(null);
+            }
+          }}
+        >
           {HOME_PROJECTS.map((proj, idx) => (
             <button
               key={proj.id}
               type="button"
               role="listitem"
               className={`project-row${highlightedProjectIdx === idx ? " is-highlighted" : ""}`}
-              onMouseEnter={() => setHighlightedProjectIdx(idx)}
-              onFocus={() => setHighlightedProjectIdx(idx)}
+              onMouseEnter={() => {
+                setHighlightedProjectIdx(idx);
+                setHoveredProjectIdx(idx);
+              }}
+              onFocus={() => {
+                setHighlightedProjectIdx(idx);
+                setHoveredProjectIdx(idx);
+              }}
               onClick={() => {
                 setHighlightedProjectIdx(idx);
                 setSliderOpen(true);

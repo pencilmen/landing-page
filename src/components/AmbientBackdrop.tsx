@@ -97,10 +97,10 @@ export default function AmbientBackdrop() {
     window.addEventListener("resize", onResize);
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const renderFrame = () => {
-      const t = prefersReducedMotion ? 0 : clock.getElapsedTime();
+      const t = prefersReducedMotion ? 0 : (performance.now() - startTime) * 0.001;
       cluster.rotation.y += ((pointerX * 0.18 + Math.sin(t * 0.16) * 0.12) - cluster.rotation.y) * 0.04;
       cluster.rotation.x += ((-pointerY * 0.12 + Math.cos(t * 0.14) * 0.08) - cluster.rotation.x) * 0.04;
 
